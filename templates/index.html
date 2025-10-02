@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Explorer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>🎬 Movie Explorer</h1>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search movie...">
+    <button onclick="searchMovies()">Search</button>
+    <button onclick="toggleTheme()">🌗 Toggle Dark Mode</button>
+  </div>
+
+  <div class="tabs">
+    <button onclick="loadCategory('upcoming')">Upcoming</button>
+    <button onclick="loadCategory('trending')">Trending</button>
+    <button onclick="loadCategory('top_rated')">Top Rated</button>
+  </div>
+
+  <div id="moviesContainer" class="movie-list"></div>
+
+  <!-- Modal -->
+  <div id="movieModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
